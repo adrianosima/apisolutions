@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6fb">
+    <title>Criar conta | AntSolutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="signup-card" aria-labelledby="signup-title">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span>AntSolutions</span>
+            </a>
+
+            <header class="intro">
+                <span class="eyebrow">Comece agora</span>
+                <h1 id="signup-title">Crie sua conta</h1>
+                <p>Preencha os dados abaixo para fazer parte.</p>
+            </header>
+
+            <form id="signup-form" class="form-grid" method="post" action="{{ url_for('signup') }}">
+                {{ cadastro.hidden_tag() }}
+
+                <div class="field">
+                    <label for="name">{{cadastro.name.label()}}<span aria-hidden="true">*</span></label>
+                    {{ cadastro.name(id="name", placeholder="Seu nome") }}
+                    <p class="field-error" id="name-error" aria-live="polite">
+                </div>
+
+                <div class="field">
+                    <label for="email">{{cadastro.email.label() }}<span aria-hidden="true">*</span></label>
+                    {{ cadastro.email(id="email", placeholder="voce@exemplo.com") }}
+                </div>
+
+                <div class="field">
+                    <label for="password">{{cadastro.password.label()}}<span aria-hidden="true">*</span></label>
+                    {{ cadastro.password(id="password", placeholder="Pelo menos 8 caracteres") }}
+                    
+                </div>
+
+                <div class="field">
+                    <label for="confirm_password">{{cadastro.confirm_password.label()}}<span aria-hidden="true">*</span></label>
+                    {{ cadastro.confirm_password(id="confirm_password", placeholder="Digite a senha novamente") }}
+                   
+                </div>
+
+                
+                {{cadastro.submitbtn(class='submit-button')}}
+            </form>
+
+            <p class="required-note"><span aria-hidden="true">*</span> Campos obrigatórios</p>
+            <p class="login-link">Já tem uma conta? <a href="{{ url_for('signin') }}">Entrar</a></p>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/form.js') }}" defer></script>
+</body>
+</html>

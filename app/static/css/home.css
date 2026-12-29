@@ -1,0 +1,212 @@
+body {
+    margin: 0;
+}
+
+.home-page {
+    display: grid;
+    min-height: 100vh;
+    padding: 32px 20px;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 10% 5%, rgba(86, 116, 255, 0.12), transparent 34rem),
+        #f3f6fb;
+    color: #172033;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+    box-sizing: border-box;
+}
+
+.home-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(100%, 680px);
+    min-height: 480px;
+    padding: clamp(28px, 6vw, 52px);
+    border: 1px solid rgba(220, 226, 237, 0.9);
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 88% 12%, rgba(114, 85, 217, 0.2), transparent 19rem),
+        radial-gradient(ellipse at 8% 95%, rgba(20, 184, 166, 0.1), transparent 18rem),
+        linear-gradient(145deg, #fff 20%, #f7f8ff 100%);
+    box-shadow: 0 30px 90px rgba(39, 47, 100, 0.16);
+}
+
+.home-card::after {
+    position: absolute;
+    z-index: -1;
+    right: -88px;
+    bottom: -156px;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(76, 97, 212, 0.1);
+    border-radius: 50%;
+    content: "";
+}
+
+.home-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #172033;
+    font-size: 0.95rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.home-brand-mark {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #4c61d4;
+    color: #fff;
+    font-size: 1.1rem;
+    place-items: center;
+}
+
+.home-brand:focus-visible {
+    outline: 3px solid rgba(76, 97, 212, 0.35);
+    outline-offset: 4px;
+}
+
+.home-content {
+    max-width: 490px;
+    margin: clamp(66px, 10vw, 104px) auto 0;
+    text-align: center;
+}
+
+.home-eyebrow {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #e1e6ff;
+    border-radius: 999px;
+    background: #f3f5ff;
+    color: #5268d8;
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.home-content h1 {
+    margin: 20px 0 12px;
+    color: #172033;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+}
+
+.home-content p {
+    max-width: 390px;
+    margin: 0 auto;
+    color: #697386;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.home-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.home-action {
+    display: inline-flex;
+    min-width: 150px;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.home-action:hover {
+    transform: translateY(-1px);
+}
+
+.home-action:focus-visible {
+    outline: 3px solid rgba(76, 97, 212, 0.35);
+    outline-offset: 3px;
+}
+
+.home-action--primary {
+    background: linear-gradient(135deg, #4559d5, #7255d9);
+    color: #fff;
+    box-shadow: 0 9px 22px rgba(76, 80, 196, 0.25);
+}
+
+.home-action--primary:hover {
+    background: linear-gradient(135deg, #384cc3, #6245c8);
+    box-shadow: 0 12px 26px rgba(76, 80, 196, 0.34);
+}
+
+.home-action--secondary {
+    border-color: transparent;
+    background: linear-gradient(135deg, #0f9f91, #16b8a5);
+    color: #fff;
+    box-shadow: 0 9px 22px rgba(15, 159, 145, 0.2);
+}
+
+.home-action--secondary:hover {
+    background: linear-gradient(135deg, #0b8278, #109c8e);
+    box-shadow: 0 12px 26px rgba(15, 159, 145, 0.3);
+}
+
+.home-action--logout {
+    background: linear-gradient(135deg, #dc4a4a, #ef6a6a);
+    color: #fff;
+    box-shadow: 0 9px 22px rgba(220, 74, 74, 0.2);
+}
+
+.home-action--logout:hover {
+    background: linear-gradient(135deg, #c73d3d, #dc5555);
+    box-shadow: 0 12px 26px rgba(220, 74, 74, 0.28);
+}
+
+.home-footer {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    left: 24px;
+    margin: 0;
+    color: #8993a5;
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .home-page {
+        padding: 20px 14px;
+    }
+
+    .home-card {
+        min-height: 440px;
+        padding: 26px 20px;
+        border-radius: 18px;
+    }
+
+    .home-content {
+        margin-top: 72px;
+    }
+
+    .home-actions {
+        flex-direction: column;
+    }
+
+    .home-action {
+        width: 100%;
+    }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6fb">
+    <title>Entrar | AntSolutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="login-card" aria-labelledby="login-title">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span>AntSolutions</span>
+            </a>
+
+            <header class="intro">
+                <span class="eyebrow">Bem-vindo de volta</span>
+                <h1 id="login-title">Entre na sua conta</h1>
+                <p>Informe seus dados para continuar.</p>
+            </header>
+
+            <form id="login-form" method="post" action="{{ url_for('signin') }}">
+                {{signin.hidden_tag()}}
+                <div class="field">
+                    <label for="login-email">{{signin.email.label()}}</label>
+                    <div class="input-wrap">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {{signin.email(id="login-email", placeholder="voce@exemplo.com")}}
+                    </div>
+                    <p class="field-error" id="login-email-error" aria-live="polite">
+                        {% if signin.email.errors %}{{ signin.email.errors[0] }}{% endif %}
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="login-password">{{signin.password.label()}}</label>
+                    <div class="input-wrap">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            <circle cx="12" cy="15.5" r="1" fill="currentColor"/>
+                        </svg>
+                        {{signin.password(id="login-password", placeholder="Sua senha")}}
+                       
+                        <button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
+
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/>
+                                <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="field-error" id="login-password-error" aria-live="polite">
+                        {% if signin.password.errors %}{{ signin.password.errors[0] }}{% endif %}
+                    </p>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-option">
+                        <input type="checkbox" name="remember" value="1">
+                        <span>Manter conectado</span>
+                    </label>
+                </div>
+
+                {{signin.submitbtn(class="submit-button")}}
+            </form>
+
+            <p class="signup-link">Ainda não tem uma conta? <a href="{{url_for('signup')}}">Cadastre-se</a></p>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+</body>
+</html>
